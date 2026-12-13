@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abbosov Ulug'bek — International Sales & Marketing, Uzbekistan</title>
+    <meta name="description" content="Abbosov Ulug'bek — 7+ years of experience in Korea, worked at FUJEE Corporation, studied marketing at HUFS, sales agent. Business trips across Japan, Vietnam, Dubai, Malaysia, Singapore.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #fafaf8;
+            --bg-2: #f2f1ec;
+            --card: #ffffff;
+            --ink: #16161a;
+            --muted: #6b6b76;
+            --line: #e4e2da;
+            --accent: #b45309;
+            --accent-soft: #fdf0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,250,248,0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .lang { display: flex; gap: 6px; }
+        .lang a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            border: 1px solid var(--line);
+        }
+        .lang a.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .burger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--ink);
+            margin: 5px 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        .hero { padding: 60px 0 80px; overflow: hidden; }
+        .hero-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+        }
+        .hero-text { flex: 1; min-width: 0; }
+        .hero-visual {
+            flex: 0 0 42%;
+            height: 560px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0;
+            transform: translateX(-100%);
+        }
+        .hero-visual img.show {
+            animation: slideIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0.15; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-kicker {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--ink);
+        }
+        .hero h1 .alt {
+            color: #a16207;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 640px;
+            margin-bottom: 36px;
+        }
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .btn-dark { background: var(--ink); color: #fff; }
+        .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+        .btn-ghost:hover { border-color: var(--ink); }
+        .contacts { display: flex; gap: 24px; flex-wrap: wrap; }
+        .contacts a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.25s;
+        }
+        .contacts a:hover { color: var(--accent); }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 26px;
+        }
+        .hero-tag {
+            background: var(--card);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 100px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .hero-tag:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        section { padding: 80px 0; }
+        .section-head { margin-bottom: 48px; }
+        .section-head h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 10px;
+        }
+        .section-head p { color: var(--muted); max-width: 560px; }
+
+        .route { position: relative; padding-left: 40px; }
+        .route::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--line);
+        }
+        .route-item { position: relative; padding-bottom: 40px; }
+        .route-item:last-child { padding-bottom: 0; }
+        .route-dot {
+            position: absolute;
+            left: -36px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+        }
+        .route-item.next .route-dot { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+        .route-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .route-item h3 { font-size: 1.2rem; font-weight: 700; margin: 4px 0 6px; }
+        .route-item p { color: var(--muted); font-size: 0.95rem; max-width: 620px; }
+
+        .exp-item {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 20px;
+        }
+        .exp-item h3 { font-size: 1.15rem; font-weight: 700; }
+        .exp-meta { color: var(--muted); font-size: 0.88rem; margin: 4px 0 14px; }
+        .exp-item ul { list-style: none; }
+        .exp-item li {
+            padding: 6px 0 6px 24px;
+            position: relative;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .exp-item li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .edu-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px;
+        }
+        .edu-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+        .edu-card .degree { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+        .edu-card p { color: var(--muted); font-size: 0.92rem; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .skill-col {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px;
+        }
+        .skill-col h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-col h3::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .skill-col ul { list-style: none; }
+        .skill-col li {
+            padding: 7px 0;
+            color: var(--muted);
+            font-size: 0.93rem;
+            border-bottom: 1px dashed var(--line);
+        }
+        .skill-col li:last-child { border-bottom: none; }
+
+        .about-box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 32px 36px;
+        }
+        .about-box h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            line-height: 1.35;
+        }
+        .about-box p {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+        .about-box p:last-child { margin-bottom: 0; }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding: 22px 0;
+        }
+        .faq-item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .faq-item p { color: var(--muted); font-size: 0.93rem; }
+
+        .contact-box {
+            background: var(--ink);
+            color: #fff;
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .contact-box h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 12px; }
+        .contact-box p { color: #a8a8b3; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+        .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .contact-links a {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: background 0.25s, transform 0.25s;
+        }
+        .contact-links a:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
+
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(250,250,248,0.97);
+                backdrop-filter: blur(14px);
+                border-bottom: 1px solid var(--line);
+                padding: 8px 24px 16px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+            .nav-links li:last-child { border-bottom: none; }
+            .nav-links a { font-size: 1rem; }
+            .burger { display: block; }
+            .hero-inner { flex-direction: column; align-items: stretch; gap: 32px; }
+            .hero-visual { order: -1; flex: none; width: 100%; height: 340px; margin-bottom: 8px; }
+            .hero { padding: 40px 0 56px; }
+            section { padding: 56px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">Ulug'bek</div>
+        <ul class="nav-links">
+            <li><a href="#about">About me</a></li>
+            <li><a href="#route">Journey</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="lang">
+            <a href="../index.html">UZ</a>
+            <a href="../ru/index.html">RU</a>
+            <a href="index.html" class="active">EN</a>
+        </div>
+        <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="wrap hero-inner">
+        <div class="hero-text">
+        <div class="hero-kicker">Uzbekistan · Open to offers</div>
+        <h1>Sales agent and banking — Korean and English language teacher, <span class="alt">visa consulting and agency management</span> and <em>developer (web developer)</em></h1>
+        <p>I worked as a sales agent and consultant in Korea for 7+ years. I studied at HUFS and held an F-2-99 work visa, traveling across Asia and the Middle East. I returned to Uzbekistan on December 8, 2025.</p>
+        <div class="hero-actions">
+            <a href="cv.html" class="btn btn-dark">Download CV</a>
+            <a href="#experience" class="btn btn-ghost">View experience</a>
+        </div>
+        <div class="contacts">
+            <a href="https://t.me/ulugbekabbosov" target="_blank">✈ @ulugbekabbosov</a>
+            <a href="https://instagram.com/ulugbek__abbosov" target="_blank">📸 @ulugbek__abbosov</a>
+            <a href="tel:+998941862699">📞 +998 94 186 26 99</a>
+            <a href="mailto:ulugbek.avazivich@gmail.com">✉ ulugbek.avazivich@gmail.com</a>
+        </div>
+        <div class="hero-tags">
+            <span class="hero-tag">Agency Manager</span>
+            <span class="hero-tag">Visa Consulting</span>
+            <span class="hero-tag">Sales Agent</span>
+            <span class="hero-tag">Korean Language</span>
+        </div>
+        </div>
+        <div class="hero-visual">
+            <img id="heroImg" src="../static/photo.jpg" alt="Abbosov Ulug'bek">
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="wrap" style="max-width: 800px;">
+        <div class="section-head reveal">
+            <h2>About me</h2>
+        </div>
+        <div class="about-box reveal">
+            <h3>Years of sales agent, visa consulting and agency management expertise, plus Korean language proficiency</h3>
+            <p>I lived in South Korea and studied at Hankuk University of Foreign Studies (HUFS). Through my practical experience as a manager and consultant, I gained rich experience in team leadership, offering effective solutions to clients, and negotiating with Korean partners.</p>
+            <p>Today, I combine this management and language expertise with modern technologies, successfully implementing education and IT projects.</p>
+        </div>
+    </div>
+</section>
+
+<section id="route">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <h2>The journey so far</h2>
+            <p>From a Korean visa to FUJEE Corporation, from HUFS marketing studies to business trips across Asia</p>
+        </div>
+        <div class="route">
+            <div class="route-item reveal">
+                <div class="route-dot"></div>
+                <div class="route-tag">Korea · 2018</div>
+                <h3>Got my Korean visa</h3>
+                <p>In 2018, my visa to South Korea was approved — the beginning of 7+ years of experience.</p>
+            </div>
+            <div class="route-item reveal">
+                <div class="route-dot"></div>
+                <div class="route-tag">Korea · 2018–2020</div>
+                <h3>한국후지공업 (FUJEE) Corporation</h3>
+                <p>I worked at FUJEE Corporation — practical experience in an industrial corporation.</p>
+            </div>
+            <div class="route-item reveal">
+                <div class="route-dot"></div>
+                <div class="route-tag">Seoul · HUFS</div>
+                <h3>Marketing studies</h3>
+                <p>I studied marketing at Hankuk University of Foreign Studies (HUFS).</p>
+            </div>
+            <div class="route-item reveal">
+                <div class="route-dot"></div>
+                <div class="route-tag">Korea · F-2-99</div>
+                <h3>Sales agent — business trips across Asia</h3>
+                <p>I upgraded my visa status to F-2-99. As a sales agent, we made business trips with our company to Japan, Vietnam, Dubai, Abu Dhabi, the Philippines, Malaysia and Singapore.</p>
+            </div>
+            <div class="route-item next reveal">
+                <div class="route-dot"></div>
+                <div class="route-tag">Uzbekistan · 2025</div>
+                <h3>Returned home</h3>
+                <p>I returned to Uzbekistan on December 8, 2025. Ready to apply my international experience at home.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience" style="background: var(--bg-2);">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <h2>Work experience</h2>
+        </div>
+        <div class="exp-item reveal">
+            <h3>Education center manager and teacher</h3>
+            <div class="exp-meta">MAGNIT EDUCATION · January 2026 — present</div>
+            <ul>
+                <li>Working as an education center manager</li>
+                <li>Teaching as an instructor</li>
+            </ul>
+        </div>
+        <div class="exp-item reveal">
+            <h3>Sales agent</h3>
+            <div class="exp-meta">Korea · with F-2-99 work visa</div>
+            <ul>
+                <li>Upgraded visa status to F-2-99 and worked as a sales agent</li>
+                <li>Organized business trips across Asia and the Middle East with our company</li>
+            </ul>
+        </div>
+        <div class="exp-item reveal">
+            <h3>FUJEE Corporation employee</h3>
+            <div class="exp-meta">한국후지공업 · 2018–2020</div>
+            <ul>
+                <li>Practical work experience in a Korean industrial corporation</li>
+                <li>Working in a corporate environment and international team</li>
+            </ul>
+        </div>
+        <div class="exp-item reveal">
+            <h3>Business trips — 7 countries</h3>
+            <div class="exp-meta">Japan · Vietnam · Dubai · Abu Dhabi · Philippines · Malaysia · Singapore</div>
+            <ul>
+                <li>Participating in business negotiations and sales meetings</li>
+                <li>Gaining practical experience in international markets</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="education">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <h2>Education</h2>
+        </div>
+        <div class="edu-grid">
+            <div class="edu-card reveal">
+                <h3>Hankuk University of Foreign Studies (HUFS)</h3>
+                <div class="degree">Marketing</div>
+                <p>South Korea · Seoul</p>
+            </div>
+            <div class="edu-card reveal">
+                <h3>Practical experience</h3>
+                <div class="degree">FUJEE Corporation · 2018–2020</div>
+                <p>Real work experience in an industrial corporation in Korea</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="skills" style="background: var(--bg-2);">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <h2>What I can offer</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-col reveal">
+                <h3>Sales</h3>
+                <ul>
+                    <li>Working as a sales agent</li>
+                    <li>Business negotiations</li>
+                    <li>Operating in international markets</li>
+                    <li>Business trip experience across 7 countries</li>
+                </ul>
+            </div>
+            <div class="skill-col reveal">
+                <h3>Marketing</h3>
+                <ul>
+                    <li>Marketing studies at HUFS</li>
+                    <li>Brand and product promotion</li>
+                    <li>Market analysis</li>
+                </ul>
+            </div>
+            <div class="skill-col reveal">
+                <h3>Visas & Consulting</h3>
+                <ul>
+                    <li>Visa consultation for any country</li>
+                    <li>Visa application assistance</li>
+                    <li>Consulting services</li>
+                    <li>F-2-99 work visa experience</li>
+                    <li>Guidance on international education and work</li>
+                </ul>
+            </div>
+            <div class="skill-col reveal">
+                <h3>International experience</h3>
+                <ul>
+                    <li>7+ years in Korean corporate environment</li>
+                    <li>Experience working with F-2-99 work visa</li>
+                    <li>Trips across Asia and the Middle East</li>
+                    <li>Korean language communication</li>
+                    <li>Category B and C driving license</li>
+                </ul>
+            </div>
+            <div class="skill-col reveal">
+                <h3>Programming</h3>
+                <ul>
+                    <li>Python programming language</li>
+                    <li>Flask and Django frameworks</li>
+                    <li>Web development</li>
+                    <li>HTML, CSS, JavaScript</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="faq">
+    <div class="wrap" style="max-width: 800px;">
+        <div class="section-head reveal">
+            <h2>Quick answers</h2>
+            <p>For partners and employers</p>
+        </div>
+        <div class="faq-item reveal">
+            <h3>What is Ulug'bek Abbosov's Korea experience?</h3>
+            <p>I got my Korean visa in 2018. In 2018–2020 I worked at 한국후지공업 (FUJEE) Corporation, then studied marketing at HUFS. I upgraded my visa status to F-2-99 and worked as a sales agent.</p>
+        </div>
+        <div class="faq-item reveal">
+            <h3>Which countries did he travel to for work?</h3>
+            <p>With our company we made business trips to Japan, Vietnam, Dubai, Abu Dhabi, the Philippines, Malaysia and Singapore.</p>
+        </div>
+        <div class="faq-item reveal">
+            <h3>Which languages does he speak?</h3>
+            <p>Uzbek — native. Korean — C1, Tajik — C1, English — B2 level.</p>
+        </div>
+        <div class="faq-item reveal">
+            <h3>When did he return to Uzbekistan?</h3>
+            <p>I returned to Uzbekistan on December 8, 2025 and am ready to continue my work at home.</p>
+        </div>
+        <div class="faq-item reveal">
+            <h3>How can I contact him?</h3>
+            <p>Reach out via Telegram, phone or email in the Contact section.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="wrap">
+        <div class="contact-box reveal">
+            <h2>Contact</h2>
+            <p>Get in touch for cooperation in visa consulting, sales and agency management.</p>
+            <div class="contact-links">
+                <a href="https://t.me/ulugbekabbosov" target="_blank">Telegram @ulugbekabbosov</a>
+                <a href="https://instagram.com/ulugbek__abbosov" target="_blank">Instagram @ulugbek__abbosov</a>
+                <a href="tel:+998941862699">+998 94 186 26 99</a>
+                <a href="mailto:ulugbek.avazivich@gmail.com">ulugbek.avazivich@gmail.com</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Abbosov Ulug'bek · Uzbekistan</p>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('visible');
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    window.addEventListener('load', () => {
+        document.getElementById('heroImg').classList.add('show');
+    });
+
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        burger.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        burger.classList.remove('open');
+    }));
+</script>
+</body>
+</html>
